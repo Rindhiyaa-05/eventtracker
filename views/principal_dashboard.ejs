@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Principal Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="container container-wide">
+        <div class="nav">
+            <h2 style="text-align: left; margin: 0;">Principal Dashboard</h2>
+            <a href="/logout" style="width: auto;"><button class="action-btn btn-reject"
+                    style="width: auto;">Logout</button></a>
+        </div>
+
+        <h3>Pending Requests (Forwarded by HOD)</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date Applied</th>
+                        <th>Student Details</th>
+                        <th>Dept & Year</th>
+                        <th>Type</th>
+                        <th>Reason</th>
+                        <th>Location/Details</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (pendingRequests.length===0) { %>
+                        <tr>
+                            <td colspan="9" style="text-align: center;">No pending requests.</td>
+                        </tr>
+                        <% } else { %>
+                            <% pendingRequests.forEach(od=> { %>
+                                <tr>
+                                    <td>
+                                        <%= formatDate(od.applied_on) %>
+                                    </td>
+                                    <td>
+                                        <div style="font-weight: 600;">
+                                            <%= od.student_name %>
+                                        </div>
+                                        <div style="font-size: 0.85rem; color: var(--text-muted);">
+                                            <%= od.roll_no %>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <%= od.department %> - Year <%= od.year %>
+                                    </td>
+                                    <td>
+                                        <span class="badge type-<%= od.type.toLowerCase() %>">
+                                            <%= od.type %>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge reason-<%= od.reason.toLowerCase() %>">
+                                            <%= od.reason %>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <%= od.location %>
+                                            <% if (od.message) { %>
+                                                <div
+                                                    style="font-size: 0.8rem; color: var(--primary-color); margin-top: 5px; font-style: italic; border-left: 2px solid var(--primary-color); padding-left: 5px;">
+                                                    "<%= od.message %>"
+                                                </div>
+                                                <% } %>
+                                    </td>
+                                    <td>
+                                        <%= formatDate(od.from_datetime) %>
+                                    </td>
+                                    <td>
+                                        <%= formatDate(od.to_datetime) %>
+                                    </td>
+                                    <td>
+                                        <div style="display: flex; gap: 8px;">
+                                            <form action="/principal/approve/<%= od.id %>" method="POST"
+                                                style="margin:0;">
+                                                <button type="submit" class="action-btn btn-approve"
+                                                    style="width: auto;">Final Approve</button>
+                                            </form>
+                                            <form action="/principal/reject/<%= od.id %>" method="POST"
+                                                style="margin:0;">
+                                                <button type="submit" class="action-btn btn-reject"
+                                                    style="width: auto;">Reject</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+
+</html>

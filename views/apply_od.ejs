@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for OD / Leave / Permission</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="container" style="max-width: 600px;">
+        <h1>Apply for OD / Leave / Permission</h1>
+
+        <form action="/student/apply" method="POST">
+            <div class="form-group">
+                <label>Application Type</label>
+                <select name="type" id="appType" required onchange="toggleDateInputs()">
+                    <option value="OD">On-Duty (OD)</option>
+                    <option value="Leave">Leave</option>
+                    <option value="Permission">Permission</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Reason</label>
+                <select name="reason" required>
+                    <option value="Personal">Personal</option>
+                    <option value="Academic">Academic</option>
+                    <option value="Co-curricular">Co-curricular</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Location / Details</label>
+                <textarea name="location" rows="3" required placeholder="Ex: IIT Madras, Chennai"></textarea>
+            </div>
+            <div class="form-group">
+                <label id="fromLabel">From Date & Time</label>
+                <input type="datetime-local" name="from_datetime" id="fromInput" required>
+            </div>
+            <div class="form-group">
+                <label id="toLabel">To Date & Time</label>
+                <input type="datetime-local" name="to_datetime" id="toInput" required>
+            </div>
+            <div class="form-group">
+                <label>Request Message (Optional)</label>
+                <textarea name="message" rows="3"
+                    placeholder="Write a short message to your Class Advisor..."></textarea>
+            </div>
+            <button type="submit">Submit Application</button>
+        </form>
+        <a href="/student/dashboard"><button class="secondary-btn">Cancel</button></a>
+    </div>
+
+    <script>
+        function toggleDateInputs() {
+            const type = document.getElementById('appType').value;
+            const fromInput = document.getElementById('fromInput');
+            const toInput = document.getElementById('toInput');
+            const fromLabel = document.getElementById('fromLabel');
+            const toLabel = document.getElementById('toLabel');
+
+            if (type === 'Leave') {
+                fromInput.type = 'date';
+                toInput.type = 'date';
+                fromLabel.textContent = 'From Date';
+                toLabel.textContent = 'To Date';
+            } else {
+                fromInput.type = 'datetime-local';
+                toInput.type = 'datetime-local';
+                fromLabel.textContent = 'From Date & Time';
+                toLabel.textContent = 'To Date & Time';
+            }
+        }
+    </script>
+</body>
+
+</html>

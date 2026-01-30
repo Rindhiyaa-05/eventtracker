@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="container container-wide">
+        <div class="nav">
+            <h2 style="text-align: left; margin: 0;">Welcome, <%= user.name %> <span
+                        style="font-size: 1rem; color: var(--text-muted); font-weight: 400;">(Student - <%=
+                            user.department %>
+                            <%= user.year %> Year)</span></h2>
+            <a href="/logout" style="width: auto;"><button class="action-btn btn-reject"
+                    style="width: auto;">Logout</button></a>
+        </div>
+
+        <a href="/student/apply" style="display: inline-block; margin-bottom: 20px;">
+            <button style="width: auto; padding: 12px 24px;">Apply New Request</button>
+        </a>
+
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; margin-top: 30px;">
+            <h3 style="margin: 0; border: none; padding: 0;">My Requests</h3>
+            <div class="dropdown">
+                <button class="secondary-btn"
+                    style="width: auto; margin: 0; padding: 8px 16px; font-size: 0.9rem;">Manage
+                    History ▼</button>
+                <div class="dropdown-content">
+                    <form action="/student/clear-history" method="POST"
+                        onsubmit="return confirm('Clear all approved requests?')">
+                        <input type="hidden" name="status" value="Approved">
+                        <button type="submit" class="dropdown-item">Clear All Approved</button>
+                    </form>
+                    <form action="/student/clear-history" method="POST"
+                        onsubmit="return confirm('Clear all rejected requests?')">
+                        <input type="hidden" name="status" value="Rejected">
+                        <button type="submit" class="dropdown-item">Clear All Rejected</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date applied</th>
+                        <th>Details</th>
+                        <th>Type</th>
+                        <th>Reason</th>
+                        <th>Location/Details</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (requests.length===0) { %>
+                        <tr>
+                            <td colspan="9" style="text-align: center;">No requests found.</td>
+                        </tr>
+                        <% } else { %>
+                            <% requests.forEach(od=> { %>
+                                <tr>
+                                    <td>
+                                        <%= formatDate(od.applied_on) %>
+                                    </td>
+                                    <td>
+                                        <div style="font-weight: 600;">
+                                            <%= od.student_name %>
+                                        </div>
+                                        <div style="font-size: 0.85rem; color: var(--text-muted);">
+                                            <%= od.roll_no %>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge type-<%= (od.type || 'OD').toLowerCase() %>">
+                                            <%= od.type || 'OD' %>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge reason-<%= od.reason.toLowerCase() %>">
+                                            <%= od.reason %>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <%= od.location %>
+                                    </td>
+                                    <td>
+                                        <%= formatDate(od.from_datetime) %>
+                                    </td>
+                                    <td>
+                                        <%= formatDate(od.to_datetime) %>
+                                    </td>
+                                    <td>
+                                        <% if (od.status==='Approved' ) { %>
+                                            <span class="status-approved">Approved</span>
+                                            <% } else if (od.status==='Rejected' ) { %>
+                                                <span class="status-rejected">Rejected</span>
+                                                <% } else { %>
+                                                    <!-- Show who it is pending with -->
+                                                    <span class="status-pending">Pending (<%= od.current_level %>
+                                                            )</span>
+                                                    <% } %>
+                                    </td>
+                                    <td>
+                                        <% if (od.status !=='Pending' ) { %>
+                                            <form action="/student/delete/<%= od.id %>" method="POST"
+                                                onsubmit="return confirm('Delete this record?')">
+                                                <button type="submit" class="action-btn btn-reject"
+                                                    style="width: auto; padding: 6px 12px; font-size: 0.75rem; margin: 0;">Delete</button>
+                                            </form>
+                                            <% } %>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        // Dropdown toggle logic
+        document.querySelector('.dropdown button').addEventListener('click', function (e) {
+            e.stopPropagation();
+            this.parentElement.classList.toggle('active');
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function (e) {
+            const dropdown = document.querySelector('.dropdown');
+            if (dropdown && !dropdown.contains(e.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+
+</html>

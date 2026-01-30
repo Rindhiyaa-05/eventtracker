@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - College Event Tracker System</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .role-btn {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 20px 25px;
+            font-size: 1.1rem;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            color: var(--text-main);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .role-btn:hover {
+            background: rgba(56, 189, 248, 0.1);
+            border-color: var(--accent-color);
+            transform: translateX(5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .role-btn i {
+            font-style: normal;
+            font-size: 1.2rem;
+            opacity: 0.5;
+            transition: opacity 0.3s;
+        }
+
+        .role-btn:hover i {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" style="max-width: 480px; text-align: center;">
+        <div style="font-size: 64px; margin-bottom: 20px;">🛡️</div>
+        <h2 style="margin-bottom: 10px;">Create an Account</h2>
+        <p style="color: var(--text-muted); margin-bottom: 40px;">Select your role to get started with the portal</p>
+
+        <a href="/register/student">
+            <button class="role-btn">
+                <span>Student</span>
+                <i>→</i>
+            </button>
+        </a>
+
+        <a href="/register/advisor">
+            <button class="role-btn">
+                <span>Class Advisor</span>
+                <i>→</i>
+            </button>
+        </a>
+
+        <a href="/register/hod">
+            <button class="role-btn">
+                <span>HOD</span>
+                <i>→</i>
+            </button>
+        </a>
+
+        <a href="/register/principal">
+            <button class="role-btn">
+                <span>Principal</span>
+                <i>→</i>
+            </button>
+        </a>
+
+        <a href="/" class="back-link">← Cancel and Back to Home</a>
+    </div>
+</body>
+
+</html>
